@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Error Hacker YT — Admin Key Control</title>
+  <style>
+    :root {
+      --bg-primary: #F2F2F7;
+      --bg-secondary: #FFFFFF;
+      --bg-tertiary: #E5E5EA;
+      --text-primary: #000000;
+      --text-secondary: #6C6C70;
+      --text-tertiary: #8E8E93;
+      --border-color: rgba(0, 0, 0, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --accent-bg: #000000;
+      --accent-text: #FFFFFF;
+      --pill-bg: #E5E5EA;
+      --pill-active-bg: #FFFFFF;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #000000;
+      --bg-secondary: #1C1C1E;
+      --bg-tertiary: #2C2C2E;
+      --text-primary: #FFFFFF;
+      --text-secondary: #AEAEB2;
+      --text-tertiary: #636366;
+      --border-color: rgba(255, 255, 255, 0.12);
+      --glass-bg: rgba(28, 28, 30, 0.86);
+      --accent-bg: #FFFFFF;
+      --accent-text: #000000;
+      --pill-bg: #2C2C2E;
+      --pill-active-bg: #3A3A3C;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 0.5px solid var(--border-color);
+      padding: calc(12px + env(safe-area-inset-top)) 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      display: inline-block;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      background: var(--pill-bg);
+      padding: 3px;
+      border-radius: 999px;
+      border: 0.5px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--pill-active-bg);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      padding: 20px 18px;
+      border: 0.5px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-box, .select-box {
+      width: 100%;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 0.5px solid var(--border-color);
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 0.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-secondary);
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 0.5px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .key-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .key-item {
+      background: var(--bg-primary);
+      border: 0.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .key-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .key-code {
+      font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      word-break: break-all;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+
+    .status-pill.paused {
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+    }
+
+    .key-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .key-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: 0.5px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn.dark {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border: none;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 10000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="brand-title">
+      <span class="brand-dot"></span>
+      <span>Admin Key Panel</span>
+    </div>
+    <div class="theme-toggle" role="group" aria-label="Theme Switcher">
+      <button type="button" class="theme-btn active" id="btnLight" onclick="setTheme('light')">White</button>
+      <button type="button" class="theme-btn" id="btnDark" onclick="setTheme('dark')">Black</button>
+    </div>
+  </header>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <main class="container">
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-val" id="statTotal">0</div>
+        <div class="stat-lbl">Total Keys</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statActive">0</div>
+        <div class="stat-lbl">Active</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statDisabled">0</div>
+        <div class="stat-lbl">Disabled</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Create Custom Key</h2>
+      <p class="card-sub">Set your own key name, duration, game, and device limit. Synced with your portal.</p>
+
+      <div class="field-grid">
+        <div>
+          <label class="field-label" for="keyNameInput">Key Name / Tag</label>
+          <input type="text" id="keyNameInput" class="input-box" placeholder="e.g. VIPUSER or ABCD" />
+        </div>
+        <div>
+          <label class="field-label" for="gameSelect">Game</label>
+          <select id="gameSelect" class="select-box">
+            <option value="FF">Free Fire</option>
+            <option value="FFM">Free Fire Max</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div>
+          <label class="field-label" for="durationValue">Time Amount</label>
+          <input type="number" id="durationValue" class="input-box" value="12" min="1" max="9999" />
+        </div>
+        <div>
+          <label class="field-label" for="durationUnit">Time Unit</label>
+          <select id="durationUnit" class="select-box">
+            <option value="hours">Hours</option>
+            <option value="days">Days</option>
+            <option value="minutes">Minutes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="deviceLimitInput">Max Devices</label>
+        <input type="number" id="deviceLimitInput" class="input-box" value="1" min="1" max="100" />
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="createCustomKey()">Generate &amp; Save Key</button>
+        <button type="button" class="btn-secondary" onclick="fillRandomName()">Random Name</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>All Managed Keys</h2>
+      <p class="card-sub">Enable, disable, extend time, copy, or delete any key.</p>
+      <div class="key-list" id="keyList"></div>
+    </section>
+
+  </main>
+
+  <script>
+    var STORAGE_KEY = 'eh_portal_keys_v1';
+
+    function setTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      document.getElementById('btnLight').classList.toggle('active', mode === 'light');
+      document.getElementById('btnDark').classList.toggle('active', mode === 'dark');
+    }
+
+    function loadKeys() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveKeys(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderKeys();
+    }
+
+    function fillRandomName() {
+      var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      var out = '';
+      for (var i = 0; i < 6; i++) {
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById('keyNameInput').value = out;
+    }
+
+    function computeExpiryMs(amount, unit) {
+      var n = Math.max(1, parseInt(amount, 10) || 1);
+      if (unit === 'minutes') return Date.now() + n * 60 * 1000;
+      if (unit === 'days') return Date.now() + n * 24 * 60 * 60 * 1000;
+      return Date.now() + n * 60 * 60 * 1000;
+    }
+
+    function createCustomKey() {
+      var rawName = (document.getElementById('keyNameInput').value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (!rawName) {
+        fillRandomName();
+        rawName = document.getElementById('keyNameInput').value;
+      }
+
+      var game = document.getElementById('gameSelect').value;
+      var amount = Math.max(1, parseInt(document.getElementById('durationValue').value, 10) || 12);
+      var unit = document.getElementById('durationUnit').value;
+      var maxDevices = Math.max(1, parseInt(document.getElementById('deviceLimitInput').value, 10) || 1);
+
+      var durTag = unit === 'hours' ? (amount + 'H') : unit === 'days' ? (amount + 'D') : (amount + 'M');
+      var code = rawName.indexOf('ERROR-') === 0 ? rawName : ('ERROR-' + durTag + '-' + rawName);
+      var expiresAt = computeExpiryMs(amount, unit);
+
+      var keys = loadKeys();
+      keys.unshift({
+        code: code,
+        name: rawName,
+        game: game,
+        durationLabel: amount + ' ' + unit,
+        expiresAt: expiresAt,
+        maxDevices: maxDevices,
+        enabled: true,
+        createdAt: Date.now()
+      });
+
+      saveKeys(keys);
+      document.getElementById('keyNameInput').value = '';
+      showToast('Key Created: ' + code);
+    }
+
+    function toggleKey(index) {
+      var keys = loadKeys();
+      if (!keys[index]) return;
+      keys[index].enabled = !keys[index].enabled;
+      saveKeys(keys);
+      showToast(keys[index].enabled ? 'Key Enabled' : 'Key Disabled');
+    }
+
+    function addHours(index, hrs) {
+      var keys = loadKeys();
+      if (!keys[index]) return;
+      var base = Math.max(Date.now(), keys[index].expiresAt || Date.now());
+      keys[index].expiresAt = base + hrs * 3600 * 1000;
+      keys[index].enabled = true;
+      saveKeys(keys);
+      showToast('Added +' + hrs + 'h');
+    }
+
+    function deleteKey(index) {
+      var keys = loadKeys();
+      if (!keys[index]) return;
+      keys.splice(index, 1);
+      saveKeys(keys);
+      showToast('Key Deleted');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          showToast('Copied: ' + text);
+        });
+      }
+    }
+
+    function formatRemaining(expMs, enabled) {
+      if (!enabled) return 'Disabled by Admin';
+      var diff = expMs - Date.now();
+      if (diff <= 0) return 'Expired';
+      var mins = Math.floor(diff / 60000);
+      if (mins < 60) return mins + 'm left';
+      var hrs = Math.floor(mins / 60);
+      var remM = mins % 60;
+      if (hrs < 24) return hrs + 'h ' + remM + 'm left';
+      var days = Math.floor(hrs / 24);
+      return days + 'd ' + (hrs % 24) + 'h left';
+    }
+
+    function renderKeys() {
+      var keys = loadKeys();
+      var listEl = document.getElementById('keyList');
+      var activeCount = 0;
+      var disabledCount = 0;
+
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i].enabled && keys[i].expiresAt > Date.now()) activeCount++;
+        else disabledCount++;
+      }
+
+      document.getElementById('statTotal').textContent = String(keys.length);
+      document.getElementById('statActive').textContent = String(activeCount);
+      document.getElementById('statDisabled').textContent = String(disabledCount);
+
+      if (!keys.length) {
+        listEl.innerHTML = '<div class="card-sub">No keys created yet. Create one above.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      for (var j = 0; j < keys.length; j++) {
+        (function(idx, item) {
+          var div = document.createElement('div');
+          div.className = 'key-item';
+
+          var top = document.createElement('div');
+          top.className = 'key-top';
+
+          var codeEl = document.createElement('div');
+          codeEl.className = 'key-code';
+          codeEl.textContent = item.code;
+
+          var pill = document.createElement('span');
+          var isLive = item.enabled && item.expiresAt > Date.now();
+          pill.className = 'status-pill' + (isLive ? '' : ' paused');
+          pill.textContent = isLive ? 'ACTIVE' : (item.enabled ? 'EXPIRED' : 'DISABLED');
+
+          top.appendChild(codeEl);
+          top.appendChild(pill);
+
+          var meta = document.createElement('div');
+          meta.className = 'key-meta';
+          var gameText = item.game === 'FFM' ? 'Free Fire Max' : 'Free Fire';
+          meta.textContent = gameText + ' • ' + item.durationLabel + ' • ' + formatRemaining(item.expiresAt, item.enabled) + ' • Devices: ' + item.maxDevices;
+
+          var actions = document.createElement('div');
+          actions.className = 'key-actions';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'mini-btn dark';
+          copyBtn.textContent = 'Copy';
+          copyBtn.onclick = function() { copyText(item.code); };
+
+          var toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'mini-btn';
+          toggleBtn.textContent = item.enabled ? 'Disable' : 'Enable';
+          toggleBtn.onclick = function() { toggleKey(idx); };
+
+          var plusBtn = document.createElement('button');
+          plusBtn.type = 'button';
+          plusBtn.className = 'mini-btn';
+          plusBtn.textContent = '+12H';
+          plusBtn.onclick = function() { addHours(idx, 12); };
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'mini-btn';
+          delBtn.textContent = 'Delete';
+          delBtn.onclick = function() { deleteKey(idx); };
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(toggleBtn);
+          actions.appendChild(plusBtn);
+          actions.appendChild(delBtn);
+
+          div.appendChild(top);
+          div.appendChild(meta);
+          div.appendChild(actions);
+          listEl.appendChild(div);
+        })(j, keys[j]);
+      }
+    }
+
+    var toastTimer;
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    renderKeys();
+  </script>
+</body>
+</html>
